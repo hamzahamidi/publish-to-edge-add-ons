@@ -29,10 +29,10 @@ Minimal usage after the one-time setup in docs/credentials.md:
 
 ## Docs
 
-- [README](https://github.com/hamzahamidi/publish-to-edge-add-ons/blob/main/README.md): quick start, inputs, outputs and a summary of every topic
-- [Publish to Edge Add-ons](https://github.com/hamzahamidi/publish-to-edge-add-ons/blob/main/docs/publish.md): What the product needs first, drafts, notes for the certification testers and a dry run.
+- [README](https://github.com/hamzahamidi/publish-to-edge-add-ons/blob/main/README.md): quick start, inputs and outputs
+- [Publish to Edge Add-ons](https://github.com/hamzahamidi/publish-to-edge-add-ons/blob/main/docs/publish.md): What the product needs first, the full workflow, drafts, notes for the certification testers and a dry run.
 - [Edge credentials and key rotation](https://github.com/hamzahamidi/publish-to-edge-add-ons/blob/main/docs/credentials.md): Create the API key and client ID, store them in an environment and rotate the key before its 72 days end.
-- [Edge next to Chrome](https://github.com/hamzahamidi/publish-to-edge-add-ons/blob/main/docs/with-chrome.md): The full build and publish workflow for both stores, and how the inputs of the two actions map.
+- [Edge next to Chrome](https://github.com/hamzahamidi/publish-to-edge-add-ons/blob/main/docs/with-chrome.md): The build and publish workflow for both stores, and how the inputs of the two actions map.
 - [Re-running a release on Edge](https://github.com/hamzahamidi/publish-to-edge-add-ons/blob/main/docs/re-running-a-release.md): What a re-run does after each place an earlier run can stop, and what InProgressSubmission means.
 - [Moving from wdzeng/edge-addon](https://github.com/hamzahamidi/publish-to-edge-add-ons/blob/main/docs/migrate-from-wdzeng.md): The same set of inputs, three of them with other names.
 - [How the Edge action works](https://github.com/hamzahamidi/publish-to-edge-add-ons/blob/main/docs/how-it-works.md): What each run sends, how it reads the answers from Microsoft, and its limits.

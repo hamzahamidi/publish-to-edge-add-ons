@@ -15,7 +15,7 @@ Every request the action makes, what it never does, the code it runs and how it 
 
 A release makes at least 4 requests and at most 122. A POST is never repeated within a run, even after a timeout or a 5xx, because a lost answer can hide a request Microsoft accepted; re-running the job is the retry.
 
-The host is fixed in the code. There is no input to change it, redirects are refused rather than followed, and the test settings described under [Development](../README.md#development) only accept loopback addresses. The operation ID in `Location` is accepted only as a bare GUID and used only as a path segment under the fixed host. `product-id` and every operation ID are checked as GUIDs before they are placed in a URL.
+The host is fixed in the code. There is no input to change it, redirects are refused rather than followed, and the test settings described under [Development](../CONTRIBUTING.md#development) only accept loopback addresses. The operation ID in `Location` is accepted only as a bare GUID and used only as a path segment under the fixed host. `product-id` and every operation ID are checked as GUIDs before they are placed in a URL.
 
 ## What it does not do
 

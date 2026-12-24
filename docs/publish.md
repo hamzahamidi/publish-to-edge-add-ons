@@ -1,6 +1,6 @@
 # Publish to Edge Add-ons
 
-What the product needs first, drafts, notes for the certification testers and a dry run.
+What the product needs first, the full workflow, drafts, notes for the certification testers and a dry run.
 
 ## Before you start
 
@@ -10,6 +10,52 @@ What the product needs first, drafts, notes for the certification testers and a 
 - One writer per product. The publish call submits the current draft: whatever was uploaded last, by anyone, plus any listing edits saved in Partner Center. Nothing else should change the draft while a run is going.
 - Certification can take up to 7 business days, and Microsoft publishes an approved version automatically. There is no hold, no staged rollout and no way to skip review.
 - Raise the `version` in `manifest.json` for every release, as [Partner Center asks](https://learn.microsoft.com/en-us/microsoft-edge/extensions/update/update-extension). The action cannot compare it with the published version, because the API does not return that version.
+
+## The full workflow
+
+The build runs in its own job, so build tools never run next to the Edge credentials. [Edge next to Chrome](with-chrome.md) adds a Chrome job and explains the job settings.
+
+```yaml
+on:
+  push:
+    tags: ['v*']
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # ... build your extension into dist/ ...
+      - run: cd dist && zip -qr ../extension.zip .
+      - uses: actions/upload-artifact@v7
+        with:
+          name: extension
+          path: extension.zip
+
+  edge:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: edge-add-ons
+    permissions: {}
+    timeout-minutes: 40
+    concurrency:
+      group: edge-add-ons
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: extension
+      - uses: hamzahamidi/publish-to-edge-add-ons@v1
+        with:
+          api-key: ${{ secrets.EDGE_API_KEY }}
+          client-id: ${{ secrets.EDGE_CLIENT_ID }}
+          product-id: d34f98f5-f9b7-42b1-bebb-98707202b21d
+          zip: extension.zip
+```
 
 ## Uploading a draft, publishing by hand
 
