@@ -1,24 +1,29 @@
 # Publish to Edge Add-ons
 
-Publish updates to a Microsoft Edge extension from GitHub Actions.
+Publish updates to an existing Microsoft Edge extension from GitHub Actions.
 
 ### [Documentation website](https://hamidihamza.com/extension-publishing/edge/)
-
-Start here: [create the API credentials](https://hamidihamza.com/extension-publishing/edge/credentials/), then [copy the release workflow](https://hamidihamza.com/extension-publishing/edge/publish/#the-full-workflow).
 
 [![CI](https://github.com/hamzahamidi/publish-to-edge-add-ons/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/hamzahamidi/publish-to-edge-add-ons/actions/workflows/ci.yml)
 [![GitHub Marketplace](https://img.shields.io/github/v/release/hamzahamidi/publish-to-edge-add-ons?label=Marketplace&logo=github)](https://github.com/marketplace/actions/publish-to-edge-add-ons)
 [![license](https://img.shields.io/github/license/hamzahamidi/publish-to-edge-add-ons)](LICENSE)
 
-- **Leaves reviews alone.** A re-run during a review never cancels it, and the message says what Microsoft answered.
-- **Explains failures.** Errors show the reason Microsoft gives, with a hint for each documented error code.
-- **No runtime dependencies.** Drafts, certification notes and dry runs are built in.
+- **Never cancels a review.** If Microsoft reports a submission in progress, the run fails and leaves it untouched.
+- **Explains failures.** Errors show Microsoft's reason when there is one, with a hint for each documented error code.
+- **More than uploads.** It also handles drafts, certification notes and dry runs.
 
-Microsoft expires the API key after 72 days. [Rotate it](https://hamidihamza.com/extension-publishing/edge/credentials/#rotating-the-api-key) before then, or releases fail.
+Publishing to Chrome or Firefox too? See [which action to use](#related-actions).
 
 ## Quick start
 
-The extension must already be published once through Partner Center. [Create the API key and client ID](https://hamidihamza.com/extension-publishing/edge/credentials/) and store them in an `edge-add-ons` environment, then add this job to a workflow that runs when you push a release tag:
+1. **Check the extension.** It must already be published once through Partner Center. See the [requirements](https://hamidihamza.com/extension-publishing/edge/publish/#before-you-start).
+2. **Create the API key and client ID.** Store them in an `edge-add-ons` environment, as the [credentials guide](https://hamidihamza.com/extension-publishing/edge/credentials/) shows. The key expires after 72 days, so [rotate it](https://hamidihamza.com/extension-publishing/edge/credentials/#rotating-the-api-key) before then.
+3. **Add the workflow.** Copy the [full workflow](https://hamidihamza.com/extension-publishing/edge/publish/#the-full-workflow) to `.github/workflows/publish.yml`. Add your build commands, and replace `product-id` with the GUID from your Partner Center overview page.
+4. **Release.** Raise `version` in `manifest.json`, commit, and push a tag such as `v1.2.3`. Approve the job if GitHub asks.
+
+To test first, add `dry-run: true` to the last step. A [dry run](https://hamidihamza.com/extension-publishing/edge/publish/#trying-it-first) checks only the inputs and the ZIP. To test the credentials too, use `publish: false`, which uploads a draft without submitting it.
+
+The publish job in that workflow:
 
 ```yaml
 edge:
@@ -41,8 +46,6 @@ edge:
         product-id: d34f98f5-f9b7-42b1-bebb-98707202b21d
         zip: extension.zip
 ```
-
-The ZIP comes from a separate `build` job: copy the [full workflow](https://hamidihamza.com/extension-publishing/edge/publish/#the-full-workflow). For a first run that sends nothing to Microsoft, add `dry-run: true` to the last step.
 
 ## Inputs
 
@@ -98,7 +101,8 @@ The same pages are in this repository under [docs/](docs/README.md).
 
 ## Related actions
 
-Publish to [Chrome](https://github.com/hamzahamidi/publish-to-chrome-web-store), [Firefox](https://github.com/hamzahamidi/publish-to-firefox-add-ons) or [all three stores in one step](https://github.com/hamzahamidi/publish-to-extension-stores).
+- **One job per store:** use this action with the [Chrome](https://github.com/hamzahamidi/publish-to-chrome-web-store) and [Firefox](https://github.com/hamzahamidi/publish-to-firefox-add-ons) actions. Each job holds only its own store's credentials, and you can retry one store alone.
+- **One step for two or three stores:** use [Publish to Extension Stores](https://github.com/hamzahamidi/publish-to-extension-stores). The workflow is shorter, but one job holds every credential.
 
 ## Development
 
