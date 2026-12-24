@@ -8,7 +8,7 @@ No. Publish the first version in Partner Center. After that, this action can pub
 
 ## Does it need a stored secret?
 
-Yes, two: the API key and the client ID. Microsoft offers no other way to call the API.
+Yes, two: the API key and the client ID. Microsoft offers no other way to call the API, so GitHub's OIDC tokens cannot replace them. [Edge credentials and key rotation](credentials.md) covers how to store both. The [Chrome action](https://github.com/hamzahamidi/publish-to-chrome-web-store) can publish without a stored secret, because Google accepts OIDC.
 
 ## Why does my release fail after two months?
 
