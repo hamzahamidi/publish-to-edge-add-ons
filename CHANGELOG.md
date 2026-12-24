@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1
+
+- The README is about 400 words long and starts with the [documentation website](https://hamidihamza.com/extension-publishing/edge/). The guides are in `docs/`, development notes in `CONTRIBUTING.md`, and older README links still work.
+- The FAQ says why OpenID Connect cannot replace the API key.
+- Documentation only: the code is unchanged from 1.0.0.
+
 ## 1.0.0
 
 First release.
